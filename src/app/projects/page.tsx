@@ -23,8 +23,8 @@ export default function ProjectsPage() {
         ])}
       />
       <PhotoHero
-        title="Work we can show you."
-        text="Fibre at the port, power for data centres, water from the sun. Open any project to see photos and video from the site."
+        title="We Build Projects That Last."
+        text="Strategic engineering, construction, and technology projects delivered across Ghana, built for quality, connectivity, and long-term value."
         image="/images/projects/airport-residential/airport-residential-4.jpg"
         alt="Tower crane over the Airport Residential building site"
         position="50% 40%"
@@ -35,7 +35,7 @@ export default function ProjectsPage() {
         </div>
       </section>
       <Process />
-      <ClosingCta title="Put your project on this page." />
+      <ClosingCta title="Ready to start your next project?" />
     </>
   );
 }

@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { QuoteForm } from "@/components/site/QuoteForm";
-import { Faq } from "@/components/site/Sections";
 import styles from "@/components/site/site.module.css";
 import { office } from "@/data/contact";
 import { buildMetadata } from "@/lib/metadata";
@@ -27,14 +26,23 @@ export default function ContactPage() {
       <section className={styles.inkHero}>
         <div className={`${styles.wrap} ${styles.contact}`}>
           <div>
-            <h1>What do you need done?</h1>
-            <p>Fill in the form, or call. Someone is on the line 24 hours a day, every day.</p>
+            <h1>Request a Quote for Your Next Project.</h1>
+            <p>
+              Whether you&apos;re planning a construction project, scaling a data centre, or building
+              custom software, our team is ready to help. We&apos;ll get back to you shortly.
+            </p>
             <a href={phoneHref} className={styles.contactPhone}>
               {office.phone}
             </a>
             <a href={`mailto:${office.email}`} className={styles.textLink}>
               {office.email}
             </a>
+            <p>{office.hours}</p>
+            <h2>Technical Support</h2>
+            <p>
+              Existing clients requiring immediate technical assistance for deployed systems should
+              contact our 24/7 engineering hotline.
+            </p>
           </div>
           <QuoteForm />
         </div>
@@ -48,7 +56,7 @@ export default function ContactPage() {
           referrerPolicy="no-referrer-when-downgrade"
         />
         <div>
-          <h2>Visit us</h2>
+          <h2>Head Office</h2>
           <address>
             {office.address.map((line) => (
               <span key={line}>{line}</span>
@@ -64,7 +72,6 @@ export default function ContactPage() {
           </a>
         </div>
       </section>
-      <Faq />
     </>
   );
 }

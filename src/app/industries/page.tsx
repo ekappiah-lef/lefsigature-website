@@ -23,18 +23,28 @@ export default function IndustriesPage() {
         ])}
       />
       <PhotoHero
-        title="From the port to the pumping station."
-        text="Six sectors, one engineering team. Each photo here is from our own work."
+        title="Sector Expertise That Powers Growth."
+        text="From energy and telecommunications to construction and ICT, we engineer solutions tailored to the demands of each sector we serve across Ghana."
         image="/images/projects/mps-fibre/mps-fibre-4.jpg"
         alt="LEF engineer in high-visibility gear watching container trucks at the port"
         position="50% 56%"
       />
       <section className={styles.inkHero}>
+        <div className={`${styles.wrap} ${styles.head}`}>
+          <h2>Industries We Serve</h2>
+          <p>
+            Deep, cross-disciplinary experience across the sectors that keep economies and
+            communities running.
+          </p>
+        </div>
         <SectorExplorer />
       </section>
       <ClientStrip />
       <RecentWork />
-      <ClosingCta title="Working in another sector? Talk to us anyway." />
+      <ClosingCta
+        title="Don't see your sector?"
+        text="Our multidisciplinary teams adapt engineering and technology solutions to the specific demands of your industry."
+      />
     </>
   );
 }

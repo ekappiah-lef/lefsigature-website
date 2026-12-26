@@ -14,8 +14,8 @@ export function ServiceSlats() {
     <section className={styles.section}>
       <div className={styles.wrap}>
         <div className={styles.head}>
-          <h2>What we do</h2>
-          <p>Four divisions that work as one team, so nothing falls between contractors.</p>
+          <h2>Core Specializations</h2>
+          <p>Providing end-to-end technical services across the engineering and digital landscape.</p>
         </div>
         <div className={styles.slats}>
           {serviceDivisions.map((service, i) => (
@@ -45,7 +45,7 @@ export function ServiceSlats() {
                   <span>
                     {service.summary}
                     <em>
-                      Learn more <ArrowRight size={16} aria-hidden />
+                      Explore Service <ArrowRight size={16} aria-hidden />
                     </em>
                   </span>
                 </span>

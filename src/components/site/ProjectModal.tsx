@@ -254,7 +254,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             ) : null}
 
             <Link href="/contact" onClick={onClose} className={`${styles.btn} ${styles.btnBlue} mt-8`}>
-              Ask for something similar <ArrowRight size={16} aria-hidden />
+              Start a Similar Project <ArrowRight size={16} aria-hidden />
             </Link>
           </div>
         </div>

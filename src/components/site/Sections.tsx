@@ -2,7 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Phone } from "lucide-react";
 import { clients } from "@/data/clients";
-import { faqs } from "@/data/faqs";
 import { stats } from "@/data/home";
 import { industries } from "@/data/industries";
 import { processSteps } from "@/data/projects";
@@ -66,9 +65,9 @@ export function RecentWork() {
     <section className={styles.section}>
       <div className={styles.wrap}>
         <div className={styles.head}>
-          <h2>Recent work</h2>
+          <h2>Our Projects</h2>
           <Link href="/projects" className={styles.textLink}>
-            All projects <ArrowRight size={18} aria-hidden />
+            View Our Projects <ArrowRight size={18} aria-hidden />
           </Link>
         </div>
         <ProjectGrid />
@@ -81,7 +80,13 @@ export function Process() {
   return (
     <section className={`${styles.section} ${styles.process}`}>
       <div className={styles.wrap}>
-        <h2>How a job runs</h2>
+        <div className={styles.head}>
+          <h2>Our Engineering Process</h2>
+          <p>
+            A systematic, multi-phase methodology ensures every project is delivered with technical
+            precision and operational excellence.
+          </p>
+        </div>
         <ol>
           {processSteps.map((step) => (
             <li key={step.title}>
@@ -106,9 +111,9 @@ export function Proof() {
           sizes="(min-width: 900px) 66vw, 100vw"
         />
         <div className={styles.proofText}>
-          <h2>The people who turn up.</h2>
+          <h2>Your vision is our blueprint.</h2>
           <Link href="/about" className={styles.textLink}>
-            About LEF Signature <ArrowRight size={18} aria-hidden />
+            Learn more about our legacy <ArrowRight size={18} aria-hidden />
           </Link>
         </div>
       </div>
@@ -128,7 +133,7 @@ export function SectorLine() {
   return (
     <section className={`${styles.section} ${styles.sectorLine}`}>
       <div className={styles.wrap}>
-        <h2>Who we work for</h2>
+        <h2>Industries We Serve</h2>
         <ul>
           {industries.map((sector) => (
             <li key={sector.name}>
@@ -152,10 +157,11 @@ export function AppFeature() {
     <section className={styles.section}>
       <div className={`${styles.wrap} ${styles.app}`}>
         <div className={styles.appText}>
-          <h2>Request an engineer from your phone.</h2>
+          <h2>Get LefPower in your pocket.</h2>
           <p>
-            LefPower is our own app. Use it to ask for service, keep an eye on your systems and
-            reach our team.
+            Monitor your systems, request service, and stay connected to LEF Signature on the go.
+            Download LefPower for Android and iOS, or use the full-featured web version from any
+            browser.
           </p>
           <div className={styles.actions}>
             {stores.map((store) => (
@@ -191,8 +197,8 @@ export function Certificates() {
     <section className={`${styles.section} ${styles.certs}`}>
       <div className={styles.wrap}>
         <div className={styles.head}>
-          <h2>Certified, and checked</h2>
-          <p>The standards we are held to, and what each one means for your job.</p>
+          <h2>Accredited &amp; Certified</h2>
+          <p>Held to international standards of quality, safety &amp; environment.</p>
         </div>
         <ul>
           {siteConfig.certifications.map((cert) => (
@@ -203,7 +209,6 @@ export function Certificates() {
               </span>
               <span>
                 <strong>{cert.label}</strong>
-                {cert.meaning}
                 {cert.file ? (
                   <a href={cert.file} target="_blank" rel="noopener noreferrer" className={styles.textLink}>
                     View certificate <ArrowUpRight size={16} aria-hidden />
@@ -218,36 +223,15 @@ export function Certificates() {
   );
 }
 
-export function Faq() {
-  return (
-    <section className={styles.section}>
-      <div className={`${styles.wrap} ${styles.faq}`}>
-        <h2>Common questions</h2>
-        <div>
-          {faqs.map((faq) => (
-            <details key={faq.question}>
-              <summary>{faq.question}</summary>
-              <p>{faq.answer}</p>
-            </details>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-export function ClosingCta({
-  title = "Tell us what you need built, powered or fixed.",
-}: {
-  title?: string;
-}) {
+export function ClosingCta({ title, text }: { title: string; text?: string }) {
   return (
     <section className={styles.cta}>
       <div className={styles.wrap}>
         <h2>{title}</h2>
+        {text ? <p>{text}</p> : null}
         <div className={styles.actions}>
           <Link href="/contact" className={`${styles.btn} ${styles.btnWhite}`}>
-            Request a quote <ArrowRight size={18} aria-hidden />
+            Get a Quote <ArrowRight size={18} aria-hidden />
           </Link>
           <a href={phoneHref} className={`${styles.btn} ${styles.btnGhost}`}>
             <Phone size={18} aria-hidden /> {siteConfig.phone}

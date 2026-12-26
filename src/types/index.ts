@@ -19,7 +19,7 @@ export interface ServiceDivision {
   title: string;
   summary: string;
   lead: string;
-  items: string[];
+  items: Array<{ title: string; description?: string }>;
   image: string;
   imageAlt: string;
   /** CSS object-position for the photo. */

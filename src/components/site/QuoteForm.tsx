@@ -14,10 +14,10 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function validate(values: InquiryPayload): Errors {
   const errors: Errors = {};
-  if (!values.fullName.trim()) errors.fullName = "Enter your name.";
-  if (!values.email.trim()) errors.email = "Enter your email address.";
+  if (!values.fullName.trim()) errors.fullName = "Please enter your full name.";
+  if (!values.email.trim()) errors.email = "Please enter your work email.";
   else if (!EMAIL_RE.test(values.email)) errors.email = "Check your email address, for example name@company.com.";
-  if (!values.message.trim()) errors.message = "Tell us what you need.";
+  if (!values.message.trim()) errors.message = "Please describe your requirements.";
   return errors;
 }
 
@@ -73,16 +73,16 @@ export function QuoteForm() {
   return (
     <form id="quote" onSubmit={handleSubmit} noValidate className={styles.form}>
       <div>
-        {label("fullName", "Your name")}
+        {label("fullName", "Full Name")}
         <input {...field("fullName")} type="text" autoComplete="name" required />
         {error("fullName")}
       </div>
       <div>
-        {label("company", "Company (optional)")}
+        {label("company", "Company Name (optional)")}
         <input {...field("company")} type="text" autoComplete="organization" />
       </div>
       <div>
-        {label("email", "Email")}
+        {label("email", "Work Email")}
         <input {...field("email")} type="email" autoComplete="email" required />
         {error("email")}
       </div>
@@ -91,9 +91,9 @@ export function QuoteForm() {
         <input {...field("phone")} type="tel" autoComplete="tel" />
       </div>
       <div className={styles.formWide}>
-        {label("service", "Service (optional)")}
+        {label("service", "Service Interest (optional)")}
         <select {...field("service")}>
-          <option value="">Not sure yet</option>
+          <option value="">Select a Service</option>
           {serviceInterests.map((service) => (
             <option key={service} value={service}>
               {service}
@@ -102,7 +102,7 @@ export function QuoteForm() {
         </select>
       </div>
       <div className={styles.formWide}>
-        {label("message", "What do you need, and where?")}
+        {label("message", "Message / Project Brief")}
         <textarea {...field("message")} rows={5} required />
         {error("message")}
       </div>

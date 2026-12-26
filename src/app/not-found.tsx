@@ -5,14 +5,17 @@ export default function NotFound() {
   return (
     <section className={`${styles.inkHero} ${styles.lost}`}>
       <div className={styles.wrap}>
-        <h1>This line is not connected.</h1>
-        <p>The page has moved or never existed.</p>
+        <h1>Page not found.</h1>
+        <p>
+          The page you&apos;re looking for doesn&apos;t exist or has moved. Let&apos;s get you back
+          on track.
+        </p>
         <div className={styles.actions}>
           <Link href="/" className={`${styles.btn} ${styles.btnBlue}`}>
-            Go to the homepage
+            Back to Home
           </Link>
           <Link href="/contact" className={`${styles.btn} ${styles.btnGhost}`}>
-            Contact us
+            Contact Us
           </Link>
         </div>
       </div>

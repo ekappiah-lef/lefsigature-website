@@ -194,7 +194,9 @@
 .hero {
   --lx: 0.62;
   --ly: 0.22;
-  --lens: min(56vw, 28svh);
+  /* Space above the headline, measured in HomeHero, so the window never sits behind it. */
+  --room: 999px;
+  --lens: min(56vw, 28svh, calc((var(--room) - 40px) / 1.15));
   --hero-h: max(600px, calc(100svh - 84px));
   position: relative;
   display: flex;
@@ -233,9 +235,17 @@
   -webkit-mask-size: var(--lens) calc(var(--lens) * 1.15);
   mask-size: var(--lens) calc(var(--lens) * 1.15);
   -webkit-mask-position: calc(var(--lx) * 100vw - var(--lens) / 2)
-    calc(var(--ly) * var(--hero-h) - var(--lens) * 0.575);
+    clamp(
+      20px,
+      calc(var(--ly) * var(--hero-h) - var(--lens) * 0.575),
+      max(20px, calc(var(--room) - var(--lens) * 1.15 - 20px))
+    );
   mask-position: calc(var(--lx) * 100vw - var(--lens) / 2)
-    calc(var(--ly) * var(--hero-h) - var(--lens) * 0.575);
+    clamp(
+      20px,
+      calc(var(--ly) * var(--hero-h) - var(--lens) * 0.575),
+      max(20px, calc(var(--room) - var(--lens) * 1.15 - 20px))
+    );
 }
 .heroFloor {
   position: absolute;
@@ -247,8 +257,8 @@
   padding-block: 120px clamp(32px, 5vw, 64px);
 }
 .heroText h1 {
-  max-width: 13em;
-  font-size: clamp(2.7rem, 6.6vw, 6.2rem);
+  max-width: 17em;
+  font-size: clamp(2.35rem, 4.9vw, 4.7rem);
   letter-spacing: -0.04em;
   line-height: 0.98;
 }
@@ -285,6 +295,9 @@
   padding-block: clamp(56px, 6vw, 96px) clamp(64px, 7vw, 112px);
   background: var(--ink);
   color: #fff;
+}
+.inkHero .head p {
+  color: #c3d3e5;
 }
 .inkHero h1 {
   max-width: 10em;
@@ -516,7 +529,7 @@
   letter-spacing: 0;
 }
 
-/* How a job runs */
+/* Our Engineering Process */
 .process {
   background: var(--mist);
 }
@@ -821,48 +834,6 @@
   display: none;
 }
 
-/* Questions */
-.faq {
-  display: grid;
-  gap: 32px;
-}
-.faq details {
-  border-top: 1px solid var(--line);
-}
-.faq details:last-child {
-  border-bottom: 1px solid var(--line);
-}
-.faq summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  padding-block: 20px;
-  font-size: 1.25rem;
-  font-weight: 600;
-  line-height: 1.35;
-  list-style: none;
-  cursor: pointer;
-}
-.faq summary::-webkit-details-marker {
-  display: none;
-}
-.faq summary::after {
-  content: "+";
-  color: var(--blue);
-  font-size: 1.9rem;
-  font-weight: 400;
-  line-height: 1;
-}
-.faq details[open] summary::after {
-  content: "\2212";
-}
-.faq details p {
-  max-width: 38em;
-  padding-bottom: 24px;
-  color: var(--body);
-}
-
 /* About */
 .story {
   display: grid;
@@ -898,6 +869,11 @@
 .mission h2 {
   max-width: 17em;
 }
+.mission p {
+  max-width: 40em;
+  margin-top: 22px;
+  font-size: 1.15rem;
+}
 .numbers {
   display: grid;
   gap: 24px;
@@ -917,6 +893,20 @@
 .values {
   display: grid;
   gap: 32px;
+}
+.values > div p,
+.brief p {
+  max-width: 30em;
+  margin-top: 18px;
+  color: var(--body);
+}
+.brief li {
+  padding-block: 14px;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: clamp(1.3rem, 2vw, 1.75rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
 }
 .values dl > div {
   display: grid;
@@ -1001,6 +991,12 @@
   border-top: 1px solid var(--line);
   font-weight: 600;
 }
+.divisionText small {
+  display: block;
+  color: var(--body);
+  font-size: 15px;
+  font-weight: 400;
+}
 .divisionText .textLink {
   color: var(--blue);
 }
@@ -1032,6 +1028,13 @@
   max-width: 26em;
   margin-top: 24px;
   color: #d5e2f0;
+}
+.contact > div > h2 {
+  margin-top: 44px;
+  font-size: 1.5rem;
+}
+.contact > div > h2 + p {
+  margin-top: 8px;
 }
 .contactPhone {
   display: block;
@@ -1130,6 +1133,11 @@
   max-width: 13em;
   margin-bottom: 34px;
 }
+.cta p {
+  max-width: 34em;
+  margin: -14px 0 32px;
+  font-size: 1.15rem;
+}
 .btnInk {
   background: var(--ink);
   color: #fff;
@@ -1200,7 +1208,7 @@
 @media (min-width: 900px) {
   .hero {
     --ly: 0.36;
-    --lens: clamp(260px, 38vw, max(280px, 50svh));
+    --lens: min(38vw, max(280px, 50svh), calc((var(--room) - 40px) / 1.15));
   }
   .heroBase,
   .heroColour {
@@ -1308,6 +1316,7 @@
   .process ol {
     align-items: end;
   }
+  .process strong { font-size: clamp(1rem, 1.45vw, 1.5rem); white-space: nowrap; }
   .process li:nth-child(1) { min-height: 210px; }
   .process li:nth-child(2) { min-height: 240px; }
   .process li:nth-child(3) { min-height: 270px; }
@@ -1322,7 +1331,6 @@
     color: #fff;
   }
   .sectorLine .wrap,
-  .faq,
   .values {
     grid-template-columns: 1fr 1.6fr;
     gap: 64px;

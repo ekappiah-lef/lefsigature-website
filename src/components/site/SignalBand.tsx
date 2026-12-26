@@ -91,10 +91,11 @@ export function SignalBand() {
   return (
     <section className={styles.signal}>
       <div className={`${styles.wrap} ${styles.signalText}`}>
-        <h2>From the power line to the data line.</h2>
+        <h2>Pioneering Solutions for Global Challenges.</h2>
         <p>
-          The building, the power, the network and the software usually come from four different
-          contractors. With LEF they come from one.
+          LEF Signature Limited is a multidisciplinary firm dedicated to bridging the gap between
+          traditional engineering and modern technological innovation. Our expertise spans from
+          high-voltage electrical installations to sophisticated software ecosystems.
         </p>
       </div>
       <canvas ref={canvasRef} className={styles.signalCanvas} aria-hidden />

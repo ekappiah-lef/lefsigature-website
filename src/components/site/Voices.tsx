@@ -1,9 +1,7 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { siteConfig } from "@/data/site";
 import { testimonials } from "@/data/testimonials";
 import styles from "./site.module.css";
 
@@ -38,7 +36,7 @@ export function Voices() {
   return (
     <section className={`${styles.section} ${styles.voices}`}>
       <div className={`${styles.wrap} ${styles.head}`}>
-        <h2>What clients say</h2>
+        <h2>Client Success Stories</h2>
         <div className={styles.railButtons}>
           <button type="button" aria-label="Previous" disabled={ends.start} onClick={() => slide(-1)}>
             <ArrowLeft size={22} aria-hidden />
@@ -58,15 +56,6 @@ export function Voices() {
             </p>
           </li>
         ))}
-        <li>
-          <blockquote>Have we worked for you?</blockquote>
-          <Link
-            href={`mailto:${siteConfig.email}?subject=${encodeURIComponent("My experience with LEF Signature")}`}
-            className={styles.textLink}
-          >
-            Tell us how it went <ArrowRight size={18} aria-hidden />
-          </Link>
-        </li>
       </ul>
     </section>
   );

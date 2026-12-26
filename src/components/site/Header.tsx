@@ -49,7 +49,7 @@ export function Header() {
         </nav>
         <div className={styles.navEnd}>
           <Link href="/contact" className={`${styles.btn} ${styles.btnBlue}`}>
-            Request a quote
+            Get a Quote
           </Link>
           <button
             type="button"

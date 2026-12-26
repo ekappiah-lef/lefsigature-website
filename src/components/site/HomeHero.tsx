@@ -18,7 +18,18 @@ export function HomeHero() {
 
   useEffect(() => {
     const hero = heroRef.current;
-    if (!hero || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const heading = hero?.querySelector("h1");
+    if (!hero || !heading) return;
+
+    const sizes = new ResizeObserver(() => {
+      const room = heading.getBoundingClientRect().top - hero.getBoundingClientRect().top;
+      hero.style.setProperty("--room", `${Math.round(room)}px`);
+    });
+    sizes.observe(hero);
+    sizes.observe(heading);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return () => sizes.disconnect();
+    }
 
     let frame = 0;
     let pointer: { x: number; y: number } | null = null;
@@ -63,6 +74,7 @@ export function HomeHero() {
     return () => {
       cancelAnimationFrame(frame);
       observer.disconnect();
+      sizes.disconnect();
       hero.removeEventListener("pointermove", onMove);
       hero.removeEventListener("pointerleave", onLeave);
     };
@@ -85,18 +97,19 @@ export function HomeHero() {
       <div className={styles.heroFloor} aria-hidden />
 
       <div className={`${styles.wrap} ${styles.heroText}`}>
-        <h1>Engineering that keeps Ghana running.</h1>
+        <h1>Driving Progress Through Technology &amp; Engineering Excellence.</h1>
         <div className={styles.heroFoot}>
           <p>
-            We install the power, run the data centres, write the software and put up the
-            buildings. One company in Accra, on call 24 hours a day.
+            A multidisciplinary engineering and technology company delivering innovative, reliable,
+            and future-ready solutions across Ghana, from data centres and electrical engineering
+            to software and construction.
           </p>
           <div className={styles.actions}>
             <Link href="/contact" className={`${styles.btn} ${styles.btnBlue}`}>
-              Request a quote <ArrowRight size={18} aria-hidden />
+              Get a Quote <ArrowRight size={18} aria-hidden />
             </Link>
-            <Link href="/projects" className={`${styles.btn} ${styles.btnGhost}`}>
-              See our projects
+            <Link href="/services" className={`${styles.btn} ${styles.btnGhost}`}>
+              Our Services
             </Link>
           </div>
         </div>

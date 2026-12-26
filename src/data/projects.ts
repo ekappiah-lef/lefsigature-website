@@ -108,12 +108,12 @@ export const projects: Project[] = [
   },
 ];
 
-/** How a job runs, in order. */
+/** "Our Engineering Process", in order. */
 export const processSteps: ProcessStep[] = [
-  { title: "Talk", description: "You tell us what you need and when you need it." },
-  { title: "Plan", description: "We check what is feasible and what it will take." },
-  { title: "Design", description: "Our engineers draw it up and agree it with you." },
-  { title: "Build", description: "Our crew installs, wires, codes or constructs it." },
-  { title: "Test", description: "We check it under load before handing it over." },
-  { title: "Support", description: "We stay on call and keep it maintained." },
+  { title: "Consultation", description: "Defining objectives and project scope." },
+  { title: "Planning", description: "Strategic feasibility and resource mapping." },
+  { title: "Design", description: "Blueprinting and technical architecture." },
+  { title: "Implementation", description: "Technical execution and construction." },
+  { title: "Testing", description: "Quality assurance and stress testing." },
+  { title: "Support", description: "Ongoing maintenance and lifecycle care." },
 ];

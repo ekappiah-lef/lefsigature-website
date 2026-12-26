@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { PhotoHero } from "@/components/site/Sections";
 import styles from "@/components/site/site.module.css";
+import { advantages } from "@/data/home";
 import { siteConfig } from "@/data/site";
 import { buildMetadata } from "@/lib/metadata";
 import { breadcrumbSchema } from "@/lib/structured-data";
@@ -16,21 +18,6 @@ export const metadata: Metadata = buildMetadata({
 const mail = (subject: string) =>
   `mailto:${siteConfig.email}?subject=${encodeURIComponent(subject)}`;
 
-const reasons = [
-  {
-    title: "Variety",
-    description: "Generators one week, server racks or a solar field the next.",
-  },
-  {
-    title: "People to learn from",
-    description: "Electrical, civil, network and software engineers in the same company.",
-  },
-  {
-    title: "Work you can point at",
-    description: "Buildings, networks and water stations that people use every day.",
-  },
-];
-
 export default function CareersPage() {
   return (
     <>
@@ -41,8 +28,8 @@ export default function CareersPage() {
         ])}
       />
       <PhotoHero
-        title="Bring your boots or your laptop."
-        text="We need people who can wire a panel, rack a server, write software or run a site."
+        title="Engineer Your Career With Us."
+        text="Join a multidisciplinary team solving complex challenges across electrical engineering, ICT, software, and infrastructure."
         image="/images/about-team.jpg"
         alt="Four LEF Signature engineers beside branded company vehicles"
         position="50% 30%"
@@ -50,12 +37,19 @@ export default function CareersPage() {
 
       <section className={styles.section}>
         <div className={`${styles.wrap} ${styles.values}`}>
-          <h2>Why work here</h2>
+          <div>
+            <h2>A place for people who build things that matter.</h2>
+            <p>
+              Our people are certified professionals who take pride in a systematic approach to
+              complex problems. We invest in technical excellence, long-term partnerships, and work
+              that powers industries and connects communities.
+            </p>
+          </div>
           <dl>
-            {reasons.map((reason) => (
-              <div key={reason.title}>
-                <dt>{reason.title}</dt>
-                <dd>{reason.description}</dd>
+            {advantages.map((item) => (
+              <div key={item.title}>
+                <dt>{item.title}</dt>
+                <dd>{item.description}</dd>
               </div>
             ))}
           </dl>
@@ -64,24 +58,29 @@ export default function CareersPage() {
 
       <section className={styles.doors}>
         <div>
-          <h2>Join the team</h2>
+          <h2>Work With Us</h2>
           <p>
-            Email your CV and a few lines about the work you do best. Certificates and photos of
-            past jobs help.
+            We&apos;re always interested in meeting talented engineers and technologists, and in
+            partnering with reliable subcontractors on our projects.
           </p>
-          <a href={mail("Job application")} className={`${styles.btn} ${styles.btnWhite}`}>
-            Send your CV
-          </a>
+          <div className={styles.actions}>
+            <a
+              href={mail("Career Opportunities at LEF Signature")}
+              className={`${styles.btn} ${styles.btnWhite}`}
+            >
+              Submit Your CV
+            </a>
+            <a href={mail("Become a Subcontractor")} className={`${styles.btn} ${styles.btnGhost}`}>
+              Become a Subcontractor
+            </a>
+          </div>
         </div>
         <div>
-          <h2>Subcontract with us</h2>
-          <p>
-            Tell us your trade, where you work and how many people you have. A company profile is
-            enough to start.
-          </p>
-          <a href={mail("Subcontractor profile")} className={`${styles.btn} ${styles.btnInk}`}>
-            Send your profile
-          </a>
+          <h2>Questions about working with us?</h2>
+          <p>Reach out to our team to learn more about life and opportunities at LEF Signature.</p>
+          <Link href="/contact" className={`${styles.btn} ${styles.btnInk}`}>
+            Contact Us
+          </Link>
         </div>
       </section>
     </>

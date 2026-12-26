@@ -7,7 +7,6 @@ import {
   Certificates,
   ClientStrip,
   ClosingCta,
-  Faq,
   Process,
   Proof,
   RecentWork,
@@ -28,8 +27,10 @@ export default function HomePage() {
       <Voices />
       <Certificates />
       <AppFeature />
-      <Faq />
-      <ClosingCta />
+      <ClosingCta
+        title="Let's Build the Future Together."
+        text="Partner with LEF Signature for your next major infrastructure or tech project."
+      />
     </>
   );
 }

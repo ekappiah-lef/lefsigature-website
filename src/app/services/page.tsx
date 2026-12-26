@@ -29,8 +29,8 @@ export default function ServicesPage() {
         ]}
       />
       <PhotoHero
-        title="Power it, connect it, code it, build it."
-        text="Four divisions under one roof, from the first drawing to the maintenance visit."
+        title="Engineering & Technology Solutions."
+        text="We offer a range of services to meet all types of needs, from critical electrical infrastructure and data centres to software and large-scale construction."
         image="/images/projects/mtn-datacentre/mtn-datacentre-5.jpg"
         alt="LEF technician on a ladder working above a standby generator"
         position="50% 35%"
@@ -73,18 +73,24 @@ export default function ServicesPage() {
             <p>{service.lead}</p>
             <ul>
               {service.items.map((item) => (
-                <li key={item}>{item}</li>
+                <li key={item.title}>
+                  {item.title}
+                  {item.description ? <small>{item.description}</small> : null}
+                </li>
               ))}
             </ul>
             <Link href="/contact" className={styles.textLink}>
-              Ask for a quote <ArrowRight size={18} aria-hidden />
+              Get a Quote <ArrowRight size={18} aria-hidden />
             </Link>
           </div>
         </article>
       ))}
 
       <Process />
-      <ClosingCta title="Not sure which one you need? Ask us." />
+      <ClosingCta
+        title="Ready to Engineer Your Vision?"
+        text="Contact our consultation team to discuss technical requirements, project timelines, and strategic implementation."
+      />
     </>
   );
 }
