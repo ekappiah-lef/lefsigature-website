@@ -1,73 +1,31 @@
-import type { LucideIcon } from "lucide-react";
-
 export interface NavLink {
   label: string;
   href: string;
 }
 
-export interface FooterColumn {
-  heading: string;
-  links: NavLink[];
-}
-
 export interface Stat {
-  index: string;
   value: string;
   label: string;
-  description: string;
-}
-
-export interface CoreService {
-  icon: LucideIcon;
-  title: string;
-  description: string;
-  href: string;
-  image: string;
-  imageAlt: string;
 }
 
 export interface Advantage {
-  icon: LucideIcon;
   title: string;
   description: string;
 }
 
-export interface Client {
-  icon: LucideIcon;
-  name: string;
-}
-
-export interface ServiceFeature {
-  icon: LucideIcon;
-  title: string;
-  description?: string;
-}
-
 export interface ServiceDivision {
+  /** Also the anchor on the Services page. */
   id: string;
-  division: string;
   title: string;
+  summary: string;
   lead: string;
-  /** Visual layout variant used on the Services page. */
-  media:
-    | { kind: "image"; image: string; imageAlt: string; badge?: FloatingBadge }
-    | { kind: "image-badge"; image: string; imageAlt: string; badge: FloatingBadge }
-    | { kind: "code" }
-    | { kind: "construction" };
-  features?: ServiceFeature[];
-  miniCards?: ServiceFeature[];
-  steps?: string[];
-  iconBoxes?: ServiceFeature[];
-  cta?: { label: string; variant: "solid" | "outline" };
-  /** When true, the text column is rendered before the media column on desktop. */
-  textFirst: boolean;
-}
-
-export interface FloatingBadge {
-  position: "bl" | "tr";
-  caption: string;
-  value: string;
-  small?: boolean;
+  items: string[];
+  image: string;
+  imageAlt: string;
+  /** CSS object-position for the photo. */
+  position?: string;
+  /** Show the image as a phone screen instead of a photo. */
+  isApp?: boolean;
 }
 
 export type ProjectCategory = "Data Centre" | "ICT" | "Electrical" | "Solar";
@@ -90,20 +48,17 @@ export interface Project {
   client?: string;
   location?: string;
   year?: string;
-  /** Grid span on desktop: wide (8/12) or narrow (4/12). */
-  span: "wide" | "narrow";
 }
 
 export interface ProcessStep {
-  icon: LucideIcon;
   title: string;
   description: string;
 }
 
 export interface Industry {
-  icon: LucideIcon;
   name: string;
   description: string;
+  image: string;
 }
 
 export interface OfficeContact {

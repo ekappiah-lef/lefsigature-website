@@ -1,12 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { Container } from "@/components/ui/Container";
-import { PageHero } from "@/components/ui/PageHero";
 import { JsonLd } from "@/components/ui/JsonLd";
-import { SectionHeading } from "@/components/ui/SectionHeading";
-import { Reveal } from "@/components/ui/Reveal";
-import { CtaBanner } from "@/components/shared/CtaBanner";
-import { advantages } from "@/data/home";
+import { PhotoHero } from "@/components/site/Sections";
+import styles from "@/components/site/site.module.css";
 import { siteConfig } from "@/data/site";
 import { buildMetadata } from "@/lib/metadata";
 import { breadcrumbSchema } from "@/lib/structured-data";
@@ -18,6 +13,24 @@ export const metadata: Metadata = buildMetadata({
   path: "/careers",
 });
 
+const mail = (subject: string) =>
+  `mailto:${siteConfig.email}?subject=${encodeURIComponent(subject)}`;
+
+const reasons = [
+  {
+    title: "Variety",
+    description: "Generators one week, server racks or a solar field the next.",
+  },
+  {
+    title: "People to learn from",
+    description: "Electrical, civil, network and software engineers in the same company.",
+  },
+  {
+    title: "Work you can point at",
+    description: "Buildings, networks and water stations that people use every day.",
+  },
+];
+
 export default function CareersPage() {
   return (
     <>
@@ -27,82 +40,50 @@ export default function CareersPage() {
           { label: "Careers", href: "/careers" },
         ])}
       />
-
-      <PageHero
-        badge="Careers"
-        badgeVariant="green"
-        title="Engineer Your Career With Us."
-        description="Join a multidisciplinary team solving complex challenges across electrical engineering, ICT, software, and infrastructure."
+      <PhotoHero
+        title="Bring your boots or your laptop."
+        text="We need people who can wire a panel, rack a server, write software or run a site."
+        image="/images/about-team.jpg"
+        alt="Four LEF Signature engineers beside branded company vehicles"
+        position="50% 30%"
       />
 
-      <section className="py-20">
-        <Container>
-          <div className="mx-auto max-w-3xl text-center">
-            <span className="eyebrow mb-4 uppercase tracking-[0.1em]">Why LEF Signature</span>
-            <h2 className="h-lg mb-6 text-primary">
-              A place for people who build things that matter.
-            </h2>
-            <p className="text-content-variant">
-              Our people are certified professionals who take pride in a systematic approach to
-              complex problems. We invest in technical excellence, long-term partnerships, and work
-              that powers industries and connects communities.
-            </p>
-          </div>
-
-          <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {advantages.map((value, i) => {
-              const Icon = value.icon;
-              return (
-                <Reveal
-                  key={value.title}
-                  delay={i * 80}
-                  className="rounded-2xl border border-outline-variant bg-surface-lowest p-6"
-                >
-                  <Icon className="mb-4 text-secondary" size={24} aria-hidden />
-                  <h3 className="mb-2 font-display text-lg font-bold text-primary">
-                    {value.title}
-                  </h3>
-                  <p className="text-sm leading-5 text-content-variant">{value.description}</p>
-                </Reveal>
-              );
-            })}
-          </div>
-        </Container>
+      <section className={styles.section}>
+        <div className={`${styles.wrap} ${styles.values}`}>
+          <h2>Why work here</h2>
+          <dl>
+            {reasons.map((reason) => (
+              <div key={reason.title}>
+                <dt>{reason.title}</dt>
+                <dd>{reason.description}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
       </section>
 
-      <section className="bg-surface-low py-20">
-        <Container>
-          <SectionHeading
-            title="Work With Us"
-            description="We're always interested in meeting talented engineers and technologists   and in partnering with reliable subcontractors on our projects."
-            className="mx-auto max-w-xl"
-          />
-          <div className="mt-8 flex flex-col items-center justify-center gap-6 sm:flex-row">
-            <a
-              href={`mailto:${siteConfig.email}?subject=Career%20Opportunities%20at%20LEF%20Signature`}
-              className="btn-quote inline-flex"
-            >
-              Submit Your CV
-            </a>
-            <a
-              href={`mailto:${siteConfig.email}?subject=Become%20a%20Subcontractor`}
-              className="btn-quote-outline inline-flex"
-            >
-              Become a Subcontractor
-            </a>
-          </div>
-        </Container>
+      <section className={styles.doors}>
+        <div>
+          <h2>Join the team</h2>
+          <p>
+            Email your CV and a few lines about the work you do best. Certificates and photos of
+            past jobs help.
+          </p>
+          <a href={mail("Job application")} className={`${styles.btn} ${styles.btnWhite}`}>
+            Send your CV
+          </a>
+        </div>
+        <div>
+          <h2>Subcontract with us</h2>
+          <p>
+            Tell us your trade, where you work and how many people you have. A company profile is
+            enough to start.
+          </p>
+          <a href={mail("Subcontractor profile")} className={`${styles.btn} ${styles.btnInk}`}>
+            Send your profile
+          </a>
+        </div>
       </section>
-
-      <CtaBanner
-        title="Questions about working with us?"
-        description="Reach out to our team to learn more about life and opportunities at LEF Signature."
-        className="bg-surface-lowest"
-      >
-        <Link href="/contact" className="btn-quote">
-          Contact Us
-        </Link>
-      </CtaBanner>
     </>
   );
 }

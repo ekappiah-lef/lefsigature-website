@@ -14,9 +14,9 @@ export const office: OfficeContact = {
 };
 
 export const serviceInterests = [
-  "Electrical Engineering",
-  "Data Center & Managed Services",
-  "Software Development",
-  "Building & Road Construction",
-  "Facility Management & Monitoring",
+  "Electrical engineering",
+  "Data centres",
+  "Software",
+  "Buildings and roads",
+  "Facility management",
 ] as const;

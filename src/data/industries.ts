@@ -1,53 +1,37 @@
-import {
-  Zap,
-  RadioTower,
-  Server,
-  Building2,
-  Droplets,
-  Landmark,
-} from "lucide-react";
 import type { Industry } from "@/types";
 
-/**
- * Sectors served   composed from the service areas LEF Signature lists across
- * its site (energy, telecoms, ICT/data centres, construction, water &
- * sanitation, and public/private sector clients).
- */
+const projects = "/images/projects";
+
+/** Sectors served, each shown with a photo from our own work. */
 export const industries: Industry[] = [
   {
-    icon: Zap,
-    name: "Energy & Power",
-    description:
-      "Electrical infrastructure, power equipment, and customised solar and energy-storage solutions for reliable, sustainable power.",
+    name: "Energy and power",
+    description: "Electrical infrastructure, generators, solar and energy storage.",
+    image: `${projects}/solar-installation/solar-installation-2.jpg`,
   },
   {
-    icon: RadioTower,
     name: "Telecommunications",
-    description:
-      "Telecommunication consultancy and the deployment of cutting-edge connectivity infrastructure.",
+    description: "Fibre, connectivity and telecom consultancy.",
+    image: `${projects}/mps-fibre/mps-fibre-4.jpg`,
   },
   {
-    icon: Server,
-    name: "ICT & Data Centres",
-    description:
-      "Intelligent ICT systems plus 24/7 data centre operation, monitoring, and managed services.",
+    name: "ICT and data centres",
+    description: "Data centre operation, monitoring and managed services, day and night.",
+    image: `${projects}/mtn-datacentre/mtn-datacentre-1.jpg`,
   },
   {
-    icon: Building2,
-    name: "Construction & Infrastructure",
-    description:
-      "Buildings, roads, bridges, and civil works delivered with expert planning and lasting quality.",
+    name: "Construction",
+    description: "Buildings, roads, bridges and civil works.",
+    image: `${projects}/airport-residential/airport-residential-3.jpg`,
   },
   {
-    icon: Droplets,
-    name: "Water & Sanitation",
-    description:
-      "Water lines, sanitation, and utility services that support healthy, connected communities.",
+    name: "Water and sanitation",
+    description: "Water lines, solar pumping stations and sanitation works.",
+    image: `${projects}/assewa-water/assewa-water-4.jpg`,
   },
   {
-    icon: Landmark,
-    name: "Public & Private Sector",
-    description:
-      "Tailored solutions for government institutions and private enterprises across Ghana.",
+    name: "Public and private sector",
+    description: "Work for government institutions and private companies across Ghana.",
+    image: "/images/site/team-genset.jpg",
   },
 ];

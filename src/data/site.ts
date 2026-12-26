@@ -30,14 +30,34 @@ export const siteConfig = {
     instagram: "https://www.instagram.com/lefsignatureltd",
     linkedin: "https://www.linkedin.com/lefsignatureltd",
   },
+  // Add another object here and another plate appears on the site. Put a scan
+  // or PDF in `public/` and set `file` to its path to show a "View" link.
   certifications: [
-    { code: "ISO 9001", label: "Quality Management" },
-    { code: "ISO 14001", label: "Environmental Management" },
-    { code: "ISO 45001", label: "Occupational Health & Safety" },
-    { code: "GECA", label: "Certified" },
+    {
+      body: "ISO",
+      number: "9001",
+      label: "Quality management",
+      meaning: "How we plan, check and improve our work.",
+      file: "",
+    },
+    {
+      body: "ISO",
+      number: "14001",
+      label: "Environmental management",
+      meaning: "How we handle waste, fuel and the land around a site.",
+      file: "",
+    },
+    {
+      body: "ISO",
+      number: "45001",
+      label: "Health and safety",
+      meaning: "How we keep our crews and your people safe.",
+      file: "",
+    },
+    { body: "", number: "GECA", label: "Certified", meaning: "", file: "" },
   ],
-  // Served by the generated route at src/app/opengraph-image.tsx.
-  ogImage: "/opengraph-image",
+  // Shown when a link to the site is shared (1200 x 630).
+  ogImage: "/images/site/share.jpg",
 } as const;
 
 export type SiteConfig = typeof siteConfig;

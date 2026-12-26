@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { inter, plexSans, plexMono } from "@/fonts";
-import { Navbar } from "@/components/layout/Navbar";
-import { Footer } from "@/components/layout/Footer";
+import { display, text } from "@/fonts";
+import { Header } from "@/components/site/Header";
+import { Footer } from "@/components/site/Footer";
+import styles from "@/components/site/site.module.css";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { siteConfig } from "@/data/site";
 import { organizationSchema, websiteSchema } from "@/lib/structured-data";
@@ -27,7 +28,7 @@ export const metadata: Metadata = {
         url: siteConfig.ogImage,
         width: 1200,
         height: 630,
-        alt: `${siteConfig.legalName}   ${siteConfig.tagline}`,
+        alt: `${siteConfig.legalName}: ${siteConfig.tagline}`,
       },
     ],
   },
@@ -46,8 +47,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${inter.variable} ${plexSans.variable} ${plexMono.variable}`}>
-      <body>
+    <html lang="en" className={`${display.variable} ${text.variable}`}>
+      <body className={styles.root}>
         <JsonLd data={[organizationSchema(), websiteSchema()]} />
         <a
           href="#main-content"
@@ -55,7 +56,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           Skip to content
         </a>
-        <Navbar />
+        <Header />
         <main id="main-content">{children}</main>
         <Footer />
       </body>

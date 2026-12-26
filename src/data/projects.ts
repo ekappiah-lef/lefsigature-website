@@ -1,11 +1,3 @@
-import {
-  MessageSquare,
-  DraftingCompass,
-  PenTool,
-  Cog,
-  ClipboardCheck,
-  Headset,
-} from "lucide-react";
 import type { ProcessStep, Project, ProjectCategory, ProjectMedia } from "@/types";
 
 /**
@@ -34,7 +26,7 @@ function media(folder: string, photos: number, videos = 0): ProjectMedia[] {
 const cover = (folder: string, n = 1) => `${base}/${folder}/${folder}-${n}.jpg`;
 
 export const projectFilters: Array<{ label: string; value: ProjectCategory | "all" }> = [
-  { label: "All Projects", value: "all" },
+  { label: "All", value: "all" },
   { label: "Data Centre", value: "Data Centre" },
   { label: "ICT", value: "ICT" },
   { label: "Electrical", value: "Electrical" },
@@ -51,10 +43,9 @@ export const projects: Project[] = [
     description:
       "Provision and installation of fibre-optic infrastructure for MPS Ghana, delivering reliable high-capacity connectivity.",
     client: "MPS Ghana",
-    image: cover("mps-fibre"),
-    imageAlt: "Fibre-optic network infrastructure installation",
+    image: cover("mps-fibre", 4),
+    imageAlt: "LEF engineer on site beside container trucks",
     gallery: media("mps-fibre", 5, 1),
-    span: "wide",
   },
   {
     index: "02",
@@ -64,10 +55,9 @@ export const projects: Project[] = [
     description:
       "Mechanical/HVAC, air-conditioning, and power-systems maintenance for the AirtelTigo data centre, keeping critical infrastructure running reliably.",
     client: "AirtelTigo",
-    image: cover("airteltigo-datacentre"),
-    imageAlt: "Data centre cooling and power infrastructure",
+    image: cover("airteltigo-datacentre", 14),
+    imageAlt: "Power cables terminated at a transformer",
     gallery: media("airteltigo-datacentre", 15, 1),
-    span: "narrow",
   },
   {
     index: "03",
@@ -77,10 +67,9 @@ export const projects: Project[] = [
     description:
       "Passive infrastructure maintenance for the MTN Ghana data centre, ensuring environmental and structural systems perform to standard.",
     client: "MTN Ghana",
-    image: cover("mtn-datacentre"),
-    imageAlt: "Engineer maintaining data centre infrastructure",
+    image: cover("mtn-datacentre", 7),
+    imageAlt: "Aisle inside the MTN Ghana data centre",
     gallery: media("mtn-datacentre", 9),
-    span: "narrow",
   },
   {
     index: "04",
@@ -90,10 +79,9 @@ export const projects: Project[] = [
     description:
       "Complete electrical installation and works for a property at Airport Residential, Accra.",
     location: "Airport Residential, Accra",
-    image: cover("airport-residential"),
-    imageAlt: "Electrical installation works on site",
+    image: cover("airport-residential", 4),
+    imageAlt: "Building under construction at Airport Residential",
     gallery: media("airport-residential", 4),
-    span: "wide",
   },
   {
     index: "05",
@@ -103,10 +91,9 @@ export const projects: Project[] = [
     description:
       "A community solar-powered water pumping station at Assewa, providing a clean, sustainable water supply.",
     location: "Assewa",
-    image: cover("assewa-water"),
-    imageAlt: "Solar panel array powering a water pumping station",
+    image: cover("assewa-water", 2),
+    imageAlt: "LEF crew setting out steel at Assewa",
     gallery: media("assewa-water", 5),
-    span: "wide",
   },
   {
     index: "06",
@@ -115,42 +102,18 @@ export const projects: Project[] = [
     title: "Solar Installation — Residential & Commercial",
     description:
       "Design and installation of solar power systems for residential and commercial clients.",
-    image: cover("solar-installation"),
-    imageAlt: "Rooftop solar panel installation",
+    image: cover("solar-installation", 2),
+    imageAlt: "Ground-mounted solar array",
     gallery: media("solar-installation", 6),
-    span: "narrow",
   },
 ];
 
+/** How a job runs, in order. */
 export const processSteps: ProcessStep[] = [
-  {
-    icon: MessageSquare,
-    title: "Consultation",
-    description: "Defining objectives and project scope.",
-  },
-  {
-    icon: DraftingCompass,
-    title: "Planning",
-    description: "Strategic feasibility and resource mapping.",
-  },
-  {
-    icon: PenTool,
-    title: "Design",
-    description: "Blueprinting and technical architecture.",
-  },
-  {
-    icon: Cog,
-    title: "Implementation",
-    description: "Technical execution and construction.",
-  },
-  {
-    icon: ClipboardCheck,
-    title: "Testing",
-    description: "Quality assurance and stress testing.",
-  },
-  {
-    icon: Headset,
-    title: "Support",
-    description: "Ongoing maintenance and lifecycle care.",
-  },
+  { title: "Talk", description: "You tell us what you need and when you need it." },
+  { title: "Plan", description: "We check what is feasible and what it will take." },
+  { title: "Design", description: "Our engineers draw it up and agree it with you." },
+  { title: "Build", description: "Our crew installs, wires, codes or constructs it." },
+  { title: "Test", description: "We check it under load before handing it over." },
+  { title: "Support", description: "We stay on call and keep it maintained." },
 ];

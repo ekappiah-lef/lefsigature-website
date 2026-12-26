@@ -1,32 +1,31 @@
+import { siteConfig } from "@/data/site";
+
 export interface InquiryPayload {
   fullName: string;
   company: string;
   email: string;
+  phone: string;
   service: string;
   message: string;
 }
 
-export interface InquiryResult {
-  ok: boolean;
-  error?: string;
-}
-
 /**
- * Sends a contact inquiry.
- *
- * Submission is intentionally isolated here so a real backend can be connected
- * without touching the form UI. To go live, replace the simulated call below
- * with a POST to a Next.js Route Handler or a Server Action that forwards the
- * payload to your email provider. Keep provider API keys server-side only  
- * never reference them from this client-reachable module.
+ * Builds an email to LEF with the visitor's details filled in. The site has no
+ * mail provider yet, so the visitor's own email app does the sending. To send
+ * straight from the site, POST the payload to a Route Handler instead and keep
+ * the provider's API key on the server.
  */
-export async function sendInquiry(payload: InquiryPayload): Promise<InquiryResult> {
-  // Simulated network round-trip so the UI exercises its loading/success states.
-  await new Promise((resolve) => setTimeout(resolve, 900));
-
-  if (!payload.email || !payload.fullName || !payload.message) {
-    return { ok: false, error: "Missing required fields." };
-  }
-
-  return { ok: true };
+export function buildInquiryEmail(payload: InquiryPayload): string {
+  const subject = `Quote request${payload.service ? `: ${payload.service}` : ""}`;
+  const details = [
+    ["Name", payload.fullName],
+    ["Company", payload.company],
+    ["Email", payload.email],
+    ["Phone", payload.phone],
+    ["Service", payload.service],
+  ]
+    .filter(([, value]) => value.trim())
+    .map(([label, value]) => `${label}: ${value}`);
+  const body = [...details, "", payload.message].join("\r\n");
+  return `mailto:${siteConfig.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }

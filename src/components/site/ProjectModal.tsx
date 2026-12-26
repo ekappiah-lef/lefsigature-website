@@ -14,6 +14,7 @@ import {
   Play,
 } from "lucide-react";
 import type { Project, ProjectMedia } from "@/types";
+import styles from "./site.module.css";
 
 interface ProjectModalProps {
   project: Project;
@@ -28,6 +29,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
     ? project.gallery
     : [{ type: "image", src: project.image }];
   const total = gallery.length;
+  const [name, job] = project.title.split(" — ");
   const [index, setIndex] = useState(0);
   const [open, setOpen] = useState(false);
   const closeRef = useRef<HTMLButtonElement | null>(null);
@@ -152,7 +154,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                     Math.abs(i - index) <= 1 && (
                       <Image
                         src={item.src}
-                        alt={`${project.title} — photo ${i + 1} of ${total}`}
+                        alt={`${name}, photo ${i + 1} of ${total}`}
                         fill
                         sizes="(min-width: 1024px) 64rem, 100vw"
                         className="object-contain"
@@ -185,7 +187,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                   <ChevronRight size={22} aria-hidden />
                 </button>
                 <span className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full bg-primary/70 px-3 py-1 font-display text-xs font-semibold tracking-[0.05em] text-white">
-                  {current.type === "video" ? "Video · " : ""}
+                  {current.type === "video" ? "Video " : ""}
                   {index + 1} / {total}
                 </span>
               </>
@@ -225,11 +227,9 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
 
           {/* Details */}
           <div className="p-6 sm:p-8">
-            <span className="font-display text-xs font-semibold uppercase tracking-[0.05em] text-secondary">
-              {project.eyebrow}
-            </span>
-            <h2 id={titleId} className="h-lg mt-2 text-primary">
-              {project.title}
+            <h2 id={titleId} className={styles.modalTitle}>
+              {name}
+              {job ? <span>{job}</span> : null}
             </h2>
 
             {meta.length ? (
@@ -253,8 +253,8 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
               <p className="mt-5 text-content-variant">{project.description}</p>
             ) : null}
 
-            <Link href="/contact" onClick={onClose} className="btn btn-primary mt-8 inline-flex">
-              Start a Similar Project <ArrowRight size={16} aria-hidden />
+            <Link href="/contact" onClick={onClose} className={`${styles.btn} ${styles.btnBlue} mt-8`}>
+              Ask for something similar <ArrowRight size={16} aria-hidden />
             </Link>
           </div>
         </div>
