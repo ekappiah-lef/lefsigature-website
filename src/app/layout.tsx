@@ -47,7 +47,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${text.variable}`}>
+    <html lang="en" data-scroll-behavior="smooth" className={`${display.variable} ${text.variable}`}>
       <body className={styles.root}>
         <JsonLd data={[organizationSchema(), websiteSchema()]} />
         <a

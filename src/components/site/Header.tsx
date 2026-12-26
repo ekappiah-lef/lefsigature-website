@@ -12,12 +12,12 @@ import styles from "./site.module.css";
 /** White on every page, so it never blends into the banner below it. */
 export function Header() {
   const pathname = usePathname();
-  const [open, setOpen] = useState(false);
+  // Remembers which page the menu was opened on, so changing page closes it.
+  const [openOn, setOpenOn] = useState<string | null>(null);
+  const open = openOn === pathname;
 
-  // After a page change, close the mobile menu and drop the focus ring that
-  // would otherwise stay on the clicked link.
+  // Drop the focus ring that would otherwise stay on the clicked link.
   useEffect(() => {
-    setOpen(false);
     if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
   }, [pathname]);
 
@@ -57,7 +57,7 @@ export function Header() {
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             aria-controls="mobile-menu"
-            onClick={() => setOpen((v) => !v)}
+            onClick={() => setOpenOn(open ? null : pathname)}
           >
             {open ? <X size={26} /> : <Menu size={26} />}
           </button>
